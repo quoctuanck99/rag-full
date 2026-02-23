@@ -1,0 +1,9 @@
+RAG (Retrieval-Augmented Generation) is a technique that combines retrieval of relevant documents with a large language model to generate answers. You first index a corpus of documents by splitting them into chunks and computing vector embeddings. At query time, you embed the user question, retrieve the most similar chunks from the index, and then pass those chunks as context to the LLM so it can produce an answer grounded in your data.
+
+Embeddings are dense vector representations of text. Popular embedding models include OpenAI's text-embedding-3-small, Cohere embed, and open-source models like sentence-transformers (e.g. all-MiniLM-L6-v2). The embedding model should be the same for indexing and for querying.
+
+Reranking improves retrieval quality. After an initial retrieval step that returns many candidates (e.g. 20), a cross-encoder model scores each (query, passage) pair and you keep only the top few (e.g. 5). This often yields better precision than using only the first-stage retriever.
+
+Evaluation of RAG systems typically includes: faithfulness (is the answer supported by the retrieved context?), relevance (does the answer address the question?), and sometimes answer correctness against a gold reference. LLM-as-judge is a common approach when you do not have labeled data.
+
+Best practices: use overlapping chunks to avoid splitting sentences; set chunk size and overlap based on your documents and model context window; use a reranker when latency allows; and always evaluate on a small set of questions before deploying.
